@@ -317,21 +317,21 @@
 <audio id="timeTickSound" src="https://talented-nation.github.io/behaviour/timetick.mp3" preload="auto" loop></audio>
 
 <script>
-// رابط صفحة الغرفة الثالثة
-const NEXT_ROOM_URL = "https://talented-nation.github.io/behaviour/fun/dining.html";
+// ضع رابط صفحة الغرفة الثالثة هنا عند جاهزيتها
+const NEXT_ROOM_URL = "room3.html";
 
 const questions = [
   { 
     title:"🦁 درع الأسد", 
     q:"اختر الإجابة الصحيحة للسؤال الموضح في الصورة:", 
-    img:"https://talented-nation.github.io/behaviour/fun/mathpixel/q6.png",
+    img:"https://talented-nation.github.io/behaviour/fun/mathpixel/q10.png",
     choices: [
-      { label: "أ- ٢٠ سم", value: 20 },
-      { label: "ب- ٣٤ سم", value: 34 },
-      { label: "ج- ٢٢ سم", value: 22 },
-      { label: "د- ٣٠ سم", value: 30 }
+      { label: "أ- أكثر بــــ 2", value: 2 },
+      { label: "ب- أكثر بــــ 4", value: 4 },
+      { label: "ج- أكثر بــــ 6", value: 6 },
+      { label: "د- أكثر بــــ 8", value: 8 }
     ],
-    a:30 
+    a:8 
   },
   { title:"🪖 الخوذة الفولاذية", q:"تحتوي الخوذة الفولاذية على 48 مسمارًا معدنيًا موزعة بالتساوي على 6 صفوف. كم مسمارًا في كل صف؟", a:8 },
   { 
@@ -425,29 +425,12 @@ let currentQ = null;
 let selectedChoice = null;
 let isEnteringRoom = false;
 let tickStarted = false;
-let keyRewardSent = false;
 const solved = new Set();
 const correctSound = document.getElementById('correctSound');
 const hooraySound = document.getElementById('hooraySound');
 const doorSound = document.getElementById('doorSound');
 const loseSound = document.getElementById('loseSound');
 const timeTickSound = document.getElementById('timeTickSound');
-
-function notifyKeyRewardEarned() {
-  if (keyRewardSent) return;
-  keyRewardSent = true;
-  try {
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'KEY_REWARD',
-        game: 1,
-        score: solved.size
-      }, '*');
-    }
-  } catch (err) {
-    console.warn('Failed to post KEY_REWARD message to parent:', err);
-  }
-}
 
 function stopTimeTick() {
   timeTickSound.pause();
@@ -598,7 +581,6 @@ function checkAnswer(){
     if (solved.size === 10) {
       clearInterval(timerInterval);
       stopTimeTick();
-      notifyKeyRewardEarned();
       setTimeout(() => {
         document.getElementById('winMessage').classList.add('active');
         hooraySound.currentTime = 0;
@@ -614,7 +596,6 @@ function enterNextRoom() {
   if (isEnteringRoom) return;
   isEnteringRoom = true;
   stopTimeTick();
-  notifyKeyRewardEarned();
 
   const btn = document.getElementById('enterRoomBtn');
   if (btn) btn.disabled = true;
@@ -661,3 +642,4 @@ document.getElementById('gameContainer').addEventListener('click', e => {
 </script>
 </body>
 </html>
+```[cite: 1]
